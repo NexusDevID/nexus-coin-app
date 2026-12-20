@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS COIN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.jpg" alt="NEXUS COIN Logo" class="logo-img">
+      <span class="brand-name">NEXUS COIN</span>
+    </div>
+    <button id="menuBtn" class="menu-btn" aria-label="Menu">≡</button>
+  </header>
+
+  <div id="overlay" class="overlay hidden"></div>
+  <nav id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <span>Menu</span>
+      <button id="closeBtn" class="close-btn">✕</button>
+    </div>
+    <ul class="sidebar-list">
+      <li><a href="#" data-view="home" class="active">1. Beranda</a></li>
+      <li class="menu-group">
+        <button id="networkToggle" class="menu-toggle" type="button">
+          <span>2. Blockchain Network</span>
+          <span id="networkArrow" class="arrow">▸</span>
+        </button>
+        <ul id="networkSubmenu" class="submenu hidden">
+          <li><a href="#" data-view="bnb">BNB Chain</a></li>
+          <li><a href="#" data-view="base">Base</a></li>
+          <li><a href="#" data-view="solana">Solana</a></li>
+          <li><a href="#" data-view="arbitrum">Arbitrum</a></li>
+          <li><a href="#" data-view="optimism">Optimism</a></li>
+          <li><a href="#" data-view="avax">Avalanche (AVAX)</a></li>
+          <li><a href="#" data-view="sui">Sui</a></li>
+          <li><a href="#" data-view="aptos">Aptos</a></li>
+          <li><a href="#" data-view="near">NEAR</a></li>
+          <li><a href="#" data-view="monad">Monad</a></li>
+          <li><a href="#" data-view="robinhood">Robinhood</a></li>
+        </ul>
+      </li>
+      <li><a href="#" data-view="about">3. About Me</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main List -->
+  <main id="mainContent" class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Market Cap Total</div>
+        <div id="globalMcap" class="stat-value">Memuat...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Alt Index</div>
+        <div id="altIndex" class="stat-value">-- / 100</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Fear &amp; Greed</div>
+        <div id="fearGreed" class="stat-value">Memuat...</div>
+      </div>
+    </section>
+
+    <section class="list-section">
+      <div class="list-header">
+        <h2 id="listTitle">Top 100 Crypto Volume</h2>
+        <span id="listMeta" class="list-meta">Memuat data...</span>
+      </div>
+      <div id="coinList" class="coin-list"></div>
+    </section>
+  </main>
+
+  <!-- Halaman About Me -->
+  <main id="aboutView" class="container hidden">
+    <div class="about-card">
+      <h2>NEXUS COIN</h2>
+      <p>Crypto Price &amp; Ecosystem Tracker yang dirancang ringan agar berjalan lancar mulai dari Android 5.0 (API 21).</p>
+      <p>Sumber data: CoinGecko Public API, GeckoTerminal DEX OHLCV, &amp; Alternative.me Fear &amp; Greed Index.</p>
+    </div>
+  </main>
+
+  <!-- Modal Detail Koin + Candlestick DEX -->
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="detail-title-wrap">
+          <img id="detailIcon" class="coin-icon" src="" alt="">
+          <div>
+            <div id="detailName" class="detail-name">-</div>
+            <div id="detailSymbol" class="coin-symbol">-</div>
+          </div>
+        </div>
+        <button id="detailClose" class="close-btn">✕</button>
+      </div>
+
+      <div class="detail-price-row">
+        <span id="detailPrice" class="detail-price">-</span>
+        <span id="detailChange" class="detail-change">-</span>
+      </div>
+
+      <div class="detail-stats">
+        <div class="d-stat">
+          <div class="d-label">Market Cap</div>
+          <div id="detailMcap" class="d-val">-</div>
+        </div>
+        <div class="d-stat">
+          <div class="d-label">Suplai Beredar</div>
+          <div id="detailSupply" class="d-val">-</div>
+        </div>
+        <div class="d-stat">
+          <div class="d-label">FDV</div>
+          <div id="detailFdv" class="d-val">-</div>
+        </div>
+      </div>
+
+      <div class="chart-header">
+        <span id="chartSource" class="chart-source">DEX Candlestick</span>
+        <div class="tf-group">
+          <button class="tf-btn active" data-tf="hour">1H</button>
+          <button class="tf-btn" data-tf="day">1D</button>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="candleCanvas" width="320" height="200"></canvas>
+        <div id="chartStatus" class="chart-status">Memuat chart DEX...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
