@@ -11,7 +11,7 @@
         <!-- Test App ID Resmi Google AdMob -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-1807397717296826~9857768474" />
 
         <activity
             android:name=".MainActivity"
